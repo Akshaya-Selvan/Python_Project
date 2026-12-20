@@ -1,5 +1,5 @@
 ﻿# Python_project
---------------------------------------------CONTACT BOOK--------------------------------------------
+-------------------------CONTACT BOOK--------------------------
 
 The records of the contact book is stored in the text file ""contact.txt"".The below functions helps the records from the file easily accessable.
 
