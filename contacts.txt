@@ -1,0 +1,10 @@
+Priya|9523104638|priya@gmail.com|Family|22-10
+Mugunthan|9563214897|mugunthan@gmail.com|Friends|8-9
+Sugunthan|6521349763|sugunthan@gmail.com|College|7-2
+Sanjana|7598462136|sanjana@gmail.com|College|8-6
+Nikila|9874563210|nikila@gmail.com|Friends|16-1
+Arjun|7895461235|arjun@gmail.com|Work|8-4
+Tamil|6587493214|tamil@gmail.com|College|16-6
+Jaya|9587463214|jaya@gmail.com|Family|16-6
+Kavin|9874563215|kavin@gmail.com|Work|16-7
+Karthik|7896541238|karthik@gmail.com|Family|7-3
