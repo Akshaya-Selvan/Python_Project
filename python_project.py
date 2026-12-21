@@ -176,40 +176,96 @@ def delete():
     return "No Contact was Deleted!"
 
 def modify():
-    name=input("Enter name: ").strip()
     num=input("Enter number: ").strip()
     i=0
     updated_lines=[]
+    print("To change:")
+    print("1.Name")
+    print("2.Mobile Number")
+    print("3.Email Id")
+    print("4.Group")
+    print("5.Birthday")
+    nm=int(input("Enter the choice(1-5):"))
     try:
         with open("contacts.txt", "r") as f:
             lines=f.readlines()
         for line in lines:
             s=line.strip().split("|")
-            if len(s)==5 and s[0].lower()==name.lower() and s[1]==num:
-                c=input("Are you sure of updating the contact (y/n): ")
-                if c.lower()=="y":
-                    new_name=input("Enter new name: ").strip()
-                    new_mobile=mobile(num)
-                    new_email=email_id()
-                    new_group=input("Enter new group (Family, Friends, College, Work): ").strip()
-                    while new_group.lower() not in ("family", "friends", "college", "work"):
-                        print("Invalid Group!")
-                        new_group=input("Enter new group: ").strip()
-                    new_bday=input("Enter new birthday (DD-MM): ").strip()
-                    while True:
-                        s1=new_bday.split("-")
-                        if len(s1)==2 and s1[0].isdigit() and s1[1].isdigit():
-                            d=int(s1[0])
-                            m=int(s1[1])
-                            days=[31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-                            if m>=1 and m<=12 and d>=1 and d<=days[m-1]:
-                                new_bday=str(d) + "-" + str(m)
-                                break
-                        print("Invalid Birthday!")
-                        new_bday=input("Enter new birthday: ").strip()
+            if len(s)==5 and s[1]==num:
+                if nm==1:
+                    c=input("Are you sure of updating the contact (y/n): ")
+                    if c.lower()=="y":
+                        new_name=input("Enter new name: ").strip()
+                        while new_name=="" or "|" in new_name:
+                                print("Invalid Name!")
+                                new_name=input("Enter the name:").strip()
+                        new_mobile=s[1]
+                        new_email=s[2]
+                        new_group=s[3]
+                        new_bday=s[4]
+                        updated_lines.append("|".join([new_name, new_mobile, new_email, new_group.capitalize(), new_bday]) + "\n")
+                        i=1
+                        continue
+                if nm==2:
+                    c=input("Are you sure of updating the contact (y/n): ")
+                    if c.lower()=="y":
+                        new_name=s[0]
+                        new_mobile=mobile()
+                        new_email=s[2]
+                        new_group=s[3]
+                        new_bday=s[4]
+                        updated_lines.append("|".join([new_name, new_mobile, new_email, new_group.capitalize(), new_bday]) + "\n")
+                        i=1
+                        continue
+                if nm==3:
+                    c=input("Are you sure of updating the contact (y/n): ")
+                    if c.lower()=="y":
+                        new_name=s[0]
+                        new_mobile=s[1]
+                        new_email=email_id()
+                        new_group=s[3]
+                        new_bday=s[4]
+                        updated_lines.append("|".join([new_name, new_mobile, new_email, new_group.capitalize(), new_bday]) + "\n")
+                        i=1
+                        continue
+                if nm==4:
+                    c=input("Are you sure of updating the contact (y/n): ")
+                    if c.lower()=="y":
+                        new_name=s[0]
+                        new_mobile=s[1]
+                        new_email=s[2]
+                        new_group=input("Enter group (Family,Friends,College,Work):").strip()
+                        while new_group.lower() not in ("family", "friends", "college", "work"):
+                            print("Invalid Group!")
+                            new_group=input("Enter group:").strip()
+                        new_bday=s[4]
+                        updated_lines.append("|".join([new_name, new_mobile, new_email, new_group.capitalize(), new_bday]) + "\n")
+                        i=1
+                        continue
+                if nm==5:
+                    c=input("Are you sure of updating the contact (y/n): ")
+                    if c.lower()=="y":
+                        new_name=s[0]
+                        new_mobile=s[1]
+                        new_email=s[2]
+                        new_group=s[3]
+                        new_bday=input("Enter birthday (DD-MM):").strip()
+                        while True:
+                            s=new_bday.split("-")
+                            if len(s)==2 and s[0].isdigit() and s[1].isdigit():
+                                d=int(s[0])
+                                m=int(s[1])
+                                days=[31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+                                if m>=1 and m<=12 and d>=1 and d<=days[m-1]:
+                                    new_bday=str(d)+"-"+str(m)
+                                    break
+                            print("Invalid Birthday!")
+                            new_bday=input("Enter birthday (DD-MM):").strip()
                     updated_lines.append("|".join([new_name, new_mobile, new_email, new_group.capitalize(), new_bday]) + "\n")
                     i=1
                     continue
+                else:
+                    pass
             updated_lines.append(line)
     except FileNotFoundError:
         return "No contacts file found!"
@@ -239,7 +295,7 @@ def list_and_birthdays(today_str):
     i=0
     for rec in records:
         first=rec[0][0].upper()
-        if first==current_letter:
+        if first==current_letter.upper():
             i=1
             print(f"--- {current_letter} ---")
             print(f"{rec[0]:<15}{rec[1]:<13}{rec[3]}")
