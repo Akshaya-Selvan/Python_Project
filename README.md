@@ -5,6 +5,7 @@ The records of the contact book is stored in the text file ""contact.txt"".The b
 
 This Program includes 5 main functions which performs different tasks.
 main functions:
+   
     1.main()
     2.list_and_birthdays(today_str)
     3.add_contact()
@@ -22,6 +23,7 @@ main functions:
             1.mobile()
             2.email_id()
         This function mainly stores the records in the text file contact.txt. It checks the user input carefully and allows it to be stored in the same format of the text file.
+        
         1.mobile()
             It checks the given mobile number is digit,starts with 6,7,8 or 9 and length is 10 . If it satisfies the condition it returns the value to the mobile number.
         2.email_id()
