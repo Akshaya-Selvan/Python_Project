@@ -40,5 +40,5 @@ main functions:
         2.modify()
             This function helps the user to modify the wanted data, by confriming the changes.
 
-This is the breif functionality of the program.
+This is the brief functionality of the program.
 # Python_Project
